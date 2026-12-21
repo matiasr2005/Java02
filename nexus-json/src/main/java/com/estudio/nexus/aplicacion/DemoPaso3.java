@@ -1,4 +1,8 @@
-package nexus_poo;
+package com.estudio.nexus.aplicacion;
+
+import com.estudio.nexus.dominio.*;
+import com.estudio.nexus.infraestructura.ConexionBD;
+import com.estudio.nexus.infraestructura.ConexionBD;
 
 import java.sql.Connection;
 import java.sql.SQLException;

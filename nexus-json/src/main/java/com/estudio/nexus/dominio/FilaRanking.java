@@ -1,4 +1,4 @@
-package nexus_poo;
+package com.estudio.nexus.dominio;
 
 public class FilaRanking {
     private int posicion;

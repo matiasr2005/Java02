@@ -1,4 +1,4 @@
-package nexus_poo;
+package com.estudio.nexus.infraestructura;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

@@ -1,0 +1,13 @@
+{
+  "proyecto": "NEXUS",
+  "servidor": {
+    "host": "localhost",
+    "puerto": 8080,
+    "frontendDir": "."
+  },
+  "baseDatos": {
+    "motor": "postgresql",
+    "nombre": "nexus_db",
+    "envPassword": "NEXUS_DB_PASS"
+  }
+}

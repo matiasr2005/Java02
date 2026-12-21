@@ -1,0 +1,112 @@
+[
+  {
+    "id": "NX-001",
+    "nombre": "Arena LAN Principal NEXUS",
+    "insumos": [
+      "10 PCs gaming",
+      "Monitores 240Hz",
+      "Switch gigabit",
+      "Cableado Cat6A"
+    ],
+    "precio": 450.00
+  },
+  {
+    "id": "NX-002",
+    "nombre": "Cabina de Caster y Transmisión",
+    "insumos": [
+      "Micrófonos dinámicos",
+      "Interfaz de audio",
+      "Capturadora 4K",
+      "Luces LED"
+    ],
+    "precio": 280.00
+  },
+  {
+    "id": "NX-003",
+    "nombre": "Estación de Arbitraje y Control",
+    "insumos": [
+      "Laptop de control",
+      "Cronómetro de partidas",
+      "Radio comunicador",
+      "UPS respaldo"
+    ],
+    "precio": 160.00
+  },
+  {
+    "id": "NX-004",
+    "nombre": "Kit de Periféricos Pro para Jugadores",
+    "insumos": [
+      "Mouse inalámbrico ultraligero",
+      "Teclado mecánico TKL",
+      "Mousepad XL",
+      "Audífonos cerrados"
+    ],
+    "precio": 195.00
+  },
+  {
+    "id": "NX-005",
+    "nombre": "Servidor Local de Práctica y Scrims",
+    "insumos": [
+      "Nodo de red local",
+      "Firewall dedicado",
+      "Sistema de respaldo",
+      "Patch panel"
+    ],
+    "precio": 320.00
+  },
+  {
+    "id": "NX-006",
+    "nombre": "Pantalla Gigante de Marcadores y Bracket",
+    "insumos": [
+      "Pantalla LED o proyector HD",
+      "PC de visualización",
+      "Soporte estructural",
+      "Cables HDMI"
+    ],
+    "precio": 390.00
+  },
+  {
+    "id": "NX-007",
+    "nombre": "Zona de Calentamiento de Equipos",
+    "insumos": [
+      "6 estaciones gaming",
+      "Sillas ergonómicas",
+      "Regletas con supresor",
+      "HUB USB 3.0"
+    ],
+    "precio": 240.00
+  },
+  {
+    "id": "NX-008",
+    "nombre": "Paquete de Identidad y Señalética del Torneo",
+    "insumos": [
+      "Banners NEXUS",
+      "Credenciales de equipo",
+      "Lanyards",
+      "Señalización de zonas"
+    ],
+    "precio": 110.00
+  },
+  {
+    "id": "NX-009",
+    "nombre": "Estación de Estadísticas y Análisis en Vivo",
+    "insumos": [
+      "Doble monitor",
+      "PC de datos",
+      "Plantillas de ranking",
+      "Teclado macro"
+    ],
+    "precio": 210.00
+  },
+  {
+    "id": "NX-010",
+    "nombre": "Kit de Hidratación y Soporte Técnico",
+    "insumos": [
+      "Bebidas hidratantes",
+      "Pasta térmica",
+      "Destornilladores de precisión",
+      "Aire comprimido"
+    ],
+    "precio": 85.00
+  }
+]

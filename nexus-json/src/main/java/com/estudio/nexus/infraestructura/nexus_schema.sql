@@ -169,3 +169,8 @@ INSERT INTO partida (id_torneo, equipo_local, equipo_visitante, fecha_partida, r
 
 INSERT INTO resultado (id_partida, equipo_ganador, equipo_perdedor, puntos_obtenidos, observaciones) VALUES
 (1, 1, 2, 3, 'Victoria limpia de Vanguard Esports en el mapa decisivo.');
+
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'torneo'
+ORDER BY ordinal_position;

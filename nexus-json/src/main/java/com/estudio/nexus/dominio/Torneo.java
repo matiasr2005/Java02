@@ -1,4 +1,4 @@
-package nexus_poo;
+package com.estudio.nexus.dominio;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

@@ -1,4 +1,8 @@
-package nexus_poo;
+package com.estudio.nexus;
+
+import com.estudio.nexus.aplicacion.ServicioTorneo;
+import com.estudio.nexus.dominio.*;
+import com.estudio.nexus.infraestructura.ConexionBD;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -23,7 +27,7 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class ServidorNexus {
+public class App {
     private static final int PUERTO = 8080;
     private static final Path CARPETA_FRONTEND = Paths.get("..", "frontend").normalize();
 

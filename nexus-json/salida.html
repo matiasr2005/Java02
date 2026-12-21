@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Gaming Tournament Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-badge">NX</div>
+      <div>
+        <h1>NEXUS</h1>
+        <span>COMPETE. CONNECT. CONQUER.</span>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-view="inicio">Inicio</button>
+      <button class="nav-btn" data-view="torneos">Torneos</button>
+      <button class="nav-btn" data-view="equipos">Equipos</button>
+      <button class="nav-btn" data-view="partidas">Partidas & Resultados</button>
+      <button class="nav-btn" data-view="ranking">Ranking</button>
+    </nav>
+
+    <div class="role-switcher">
+      <label for="rolActivo">Rol activo:</label>
+      <select id="rolActivo">
+        <option value="JUGADOR">JUGADOR (lucas_gg)</option>
+        <option value="ORGANIZADOR" selected>ORGANIZADOR (camila_org)</option>
+        <option value="ADMINISTRADOR">ADMINISTRADOR (mat_admin)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="bannerPermisos" class="permission-banner"></div>
+
+    <!-- VISTA: INICIO -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="tag">ESPORTS MANAGEMENT PLATFORM</span>
+          <h2>Organiza, compite y domina cada torneo en <span class="gradient-text">NEXUS</span></h2>
+          <p>
+            Plataforma integral para gestión de usuarios, escuadras competitivas,
+            llaves de torneos, marcadores en tiempo real y tablas de clasificación.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="cambiarVista('torneos')">Explorar Torneos</button>
+            <button class="btn btn-secondary" onclick="cambiarVista('partidas')">Registrar Marcadores</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="statsGrid"></div>
+      </div>
+
+      <div class="section-header">
+        <h3>Torneos Destacados</h3>
+      </div>
+      <div class="cards-grid" id="inicioTorneosGrid"></div>
+    </section>
+
+    <!-- VISTA: TORNEOS -->
+    <section id="view-torneos" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Gestión de Torneos</h2>
+          <p class="subtitle">Inscripción de equipos y administración de competencias activas</p>
+        </div>
+        <button id="btnAbrirModalTorneo" class="btn btn-primary">+ Nuevo Torneo</button>
+      </div>
+
+      <div id="formTorneoCard" class="card form-card hidden">
+        <h3>Crear Nuevo Torneo</h3>
+        <form id="formTorneo" class="grid-form">
+          <input type="text" id="tNombre" placeholder="Nombre del torneo (ej. NEXUS Apex Cup)" required />
+          <input type="text" id="tJuego" placeholder="Videojuego (ej. Valorant, LoL, CS2)" required />
+          <input type="text" id="tModalidad" placeholder="Modalidad (ej. 5v5 Eliminación)" required />
+          <input type="number" id="tMax" min="2" max="64" value="8" placeholder="Máx. equipos" required />
+          <input type="number" id="tPremio" min="0" step="50" value="1000" placeholder="Premio ($ USD)" required />
+          <select id="tEstado">
+            <option value="INSCRIPCIONES">INSCRIPCIONES</option>
+            <option value="PROGRAMADO">PROGRAMADO</option>
+            <option value="EN_CURSO">EN_CURSO</option>
+          </select>
+          <div class="form-actions full-row">
+            <button type="submit" class="btn btn-primary">Guardar Torneo</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleForm('formTorneoCard', false)">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cards-grid" id="torneosGrid"></div>
+    </section>
+
+    <!-- VISTA: EQUIPOS -->
+    <section id="view-equipos" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Equipos Competitivos</h2>
+          <p class="subtitle">Escuadras registradas, capitanes y rosters activos</p>
+        </div>
+        <button id="btnAbrirModalEquipo" class="btn btn-primary">+ Registrar Equipo</button>
+      </div>
+
+      <div id="formEquipoCard" class="card form-card hidden">
+        <h3>Registrar Nuevo Equipo</h3>
+        <form id="formEquipo" class="grid-form">
+          <input type="text" id="eNombre" placeholder="Nombre del equipo" required />
+          <input type="text" id="eCapitan" placeholder="Usuario del capitán" required />
+          <input type="text" id="eIntegrantes" class="full-row" placeholder="Integrantes separados por coma (ej. lucas_gg, sofia_aim)" required />
+          <input type="text" id="eDescripcion" class="full-row" placeholder="Descripción de la escuadra" required />
+          <div class="form-actions full-row">
+            <button type="submit" class="btn btn-primary">Crear Equipo</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleForm('formEquipoCard', false)">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cards-grid" id="equiposGrid"></div>
+    </section>
+
+    <!-- VISTA: PARTIDAS & RESULTADOS -->
+    <section id="view-partidas" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Partidas & Resultados</h2>
+          <p class="subtitle">Programación de enfrentamientos y actualización de marcadores</p>
+        </div>
+        <button id="btnAbrirModalPartida" class="btn btn-primary">+ Programar Partida</button>
+      </div>
+
+      <div id="formPartidaCard" class="card form-card hidden">
+        <h3>Programar Nueva Partida</h3>
+        <form id="formPartida" class="grid-form">
+          <select id="pTorneo" required></select>
+          <input type="text" id="pRonda" placeholder="Ronda (ej. Semifinal, Gran Final)" required />
+          <select id="pLocal" required></select>
+          <select id="pVisitante" required></select>
+          <div class="form-actions full-row">
+            <button type="submit" class="btn btn-primary">Crear Enfrentamiento</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleForm('formPartidaCard', false)">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cards-grid" id="partidasGrid"></div>
+    </section>
+
+    <!-- VISTA: RANKING -->
+    <section id="view-ranking" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Tabla de Clasificación (Ranking)</h2>
+          <p class="subtitle">Ordenada por puntos obtenidos, victorias y menor cantidad de derrotas</p>
+        </div>
+        <select id="rankingTorneoSelect" class="select-inline"></select>
+      </div>
+
+      <div class="card table-card">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Posición</th>
+              <th>Equipo</th>
+              <th>Puntos</th>
+              <th>Victorias (W)</th>
+              <th>Derrotas (L)</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
